@@ -1,0 +1,558 @@
+/* =================== THEME =================== */
+:root{
+  --green:#0f766e;
+  --green2:#115e59;
+  --brown:#7a5a3a;
+  --text:#0f172a;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --radius:18px;
+  --shadow:0 14px 35px rgba(2,6,23,.08);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+/* global */
+*{ box-sizing:border-box; }
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+
+  /* === BACKGROUND GLOBAL VERT → MARRON === */
+  background:
+    radial-gradient(1200px 700px at 10% 0%, rgba(15,118,110,.25), transparent 60%),
+    radial-gradient(1000px 600px at 90% 20%, rgba(122,90,58,.22), transparent 65%),
+    linear-gradient(
+      135deg,
+      #e6f4f1 0%,
+      #dff0ea 25%,
+      #f3efe9 55%,
+      #e7d9c8 75%,
+      #d6bfa7 100%
+    );
+
+  min-height: 100vh;
+}
+
+a{ text-decoration:none; }
+.container-max{ max-width: 1200px; }
+
+.nav-blur{
+  background: rgba(255,255,255,.72) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(226,232,240,.7);
+}
+
+.navbar-logo{
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.badge-soft{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  padding: .45rem .7rem;
+  border-radius: 999px;
+  background: rgba(15,118,110,.10);
+  color: var(--green2);
+  border: 1px solid rgba(15,118,110,.18);
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.btn-brand{
+  background: linear-gradient(135deg, var(--green), var(--green2));
+  border: 0;
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(15,118,110,.18);
+}
+.btn-brand:hover{ filter: brightness(1.03); }
+
+.btn-outline-brand{
+  border: 1px solid rgba(15,118,110,.45);
+  color: var(--green2);
+}
+.btn-outline-brand:hover{
+  background: rgba(15,118,110,.08);
+  border-color: rgba(15,118,110,.55);
+}
+
+.card{
+  border: 1px solid rgba(226,232,240,.9);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-soft{
+  background: rgba(255,255,255,.80);
+  backdrop-filter: blur(6px);
+}
+
+.hero{
+  border-radius: calc(var(--radius) + 8px);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(226,232,240,.9);
+  background: linear-gradient(135deg, rgba(15,118,110,.08), rgba(122,90,58,.08));
+}
+.hero img{
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(2,6,23,.55), rgba(2,6,23,.18), rgba(2,6,23,.05));
+}
+.hero-content{
+  position:absolute;
+  inset:0;
+  padding: 34px;
+  display:flex;
+  align-items:flex-end;
+}
+.hero-title{
+  color:#fff;
+  font-weight: 800;
+  letter-spacing: .2px;
+  line-height: 1.05;
+}
+.hero-sub{
+  color: rgba(255,255,255,.88);
+  max-width: 520px;
+}
+
+.section-title{
+  font-weight: 800;
+}
+.section-sub{
+  color: var(--muted);
+}
+
+.product-img{
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(226,232,240,.9);
+}
+.price{
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.kicker{
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: .8rem;
+  color: rgba(255,255,255,.8);
+}
+
+.soft-divider{
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(15,118,110,.25), rgba(122,90,58,.22), transparent);
+  margin: 14px 0;
+}
+
+/* Reviews slider */
+.reviews-wrap{
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+  border: 1px solid rgba(226,232,240,.9);
+  box-shadow: var(--shadow);
+  background: linear-gradient(135deg, rgba(15,118,110,.06), rgba(122,90,58,.06));
+}
+.reviews-track{
+  display:flex;
+  gap: 18px;
+  padding: 18px;
+  animation: slide 18s linear infinite;
+  will-change: transform;
+}
+.review-card{
+  min-width: 280px;
+  max-width: 280px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(226,232,240,.95);
+  box-shadow: 0 10px 25px rgba(2,6,23,.06);
+}
+.review-top{
+  display:flex;
+  gap: 12px;
+  align-items:center;
+}
+.review-avatar{
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid rgba(15,118,110,.22);
+}
+.stars{
+  color:#f59e0b;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.review-name{ font-weight: 800; margin:0; }
+.review-text{ color: var(--muted); margin: 6px 0 0; }
+
+@keyframes slide{
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+
+/* Footer – fusion avec le background global */
+/* Footer – totalement fusionné avec le body */
+.footer{
+  margin-top: 0;          /* ❌ supprime l’espace */
+  padding: 36px 0;
+
+  background: transparent; /* ❌ aucun fond propre */
+  border-top: none;        /* ❌ aucune ligne */
+  backdrop-filter: none;  /* ❌ aucun effet blur */
+}
+.footer a{ color: var(--green2); font-weight: 700; }
+.small-muted{ color: var(--muted); }
+
+/* Cart table */
+.table td, .table th{ vertical-align: middle; }
+
+/* responsive */
+@media (max-width: 768px){
+  .hero img{ height: 420px; }
+  .hero-content{ padding: 20px; }
+  .reviews-track{ animation-duration: 22s; }
+}
+/* ===================== ANIMATIONS IMAGES ===================== */
+
+/* base pour toutes les images */
+img{
+  transition:
+    transform .7s cubic-bezier(.2,.8,.2,1),
+    box-shadow .7s cubic-bezier(.2,.8,.2,1),
+    filter .7s ease;
+}
+
+/* effet au survol */
+img:hover{
+  transform: scale(1.04) translateY(-4px);
+  box-shadow: 0 25px 55px rgba(15,118,110,.25),
+              0 15px 35px rgba(122,90,58,.25);
+  filter: saturate(1.05) contrast(1.03);
+}
+
+/* ===================== ANIMATION D’ENTRÉE ===================== */
+.animate-img{
+  opacity: 0;
+  transform: translateY(40px) scale(.96);
+  animation: imgReveal 1.2s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes imgReveal{
+  to{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.card:hover .product-img{
+  transform: scale(1.08);
+}
+
+.card{
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(15,118,110,.22);
+}
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card-soft{
+  background: rgba(246,243,238,.92); /* blanc cassé semi-transparent */
+  backdrop-filter: blur(6px);
+}
+.btn-outline-light{
+  background: rgba(246,243,238,.9);
+  color: var(--green2);
+  border-color: var(--border);
+}
+
+.btn-outline-light:hover{
+  background: rgba(246,243,238,1);
+}
+/* ===================== ALERT PANIER ROUGE ===================== */
+.alert-red{
+  background: rgba(220, 38, 38, 0.12);   /* rouge doux */
+  color: #7f1d1d;                       /* texte rouge foncé */
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: 14px;
+}
+
+.alert-red a{
+  color: #b91c1c;
+  text-decoration: underline;
+}
+
+.alert-red a:hover{
+  color: #7f1d1d;
+}
+/* ===================== HERO PRODUITS ===================== */
+.hero-products{
+  position: relative;
+  padding: 100px 0;
+  margin: 24px 0 40px;
+
+  background:
+    linear-gradient(
+      rgba(246,243,238,.55),
+      rgba(246,243,238,.55)
+    ),
+    url("back.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 28px;
+}
+
+/* ===================== HERO PANIER ===================== */
+
+.hero-panier{
+  position: relative;
+  padding: 100px 0;
+  margin: 24px 0 40px;
+
+  background:
+    linear-gradient(
+      rgba(246,243,238,.55),
+      rgba(246,243,238,.55)
+    ),
+    url("back.png"); /* même image ou une autre si tu veux */
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 28px;
+}
+
+/* Carte texte */
+.hero-panier-card{
+  max-width: 900px;
+  padding: 32px 36px;
+  border-radius: 22px;
+
+  background: rgba(246,243,238,.88);
+  backdrop-filter: blur(4px);
+
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(226,232,240,.8);
+}
+
+/* Titre responsive */
+.hero-panier h1{
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.hero-panier .section-sub{
+  max-width: 640px;
+}
+
+/* Carte interne (contenu texte) */
+.hero-products-card{
+  max-width: 900px;
+  padding: 32px 36px;
+  border-radius: 22px;
+
+  background: rgba(246,243,238,.88);
+  backdrop-filter: blur(6px);
+
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(226,232,240,.9);
+}
+
+/* Texte */
+.hero-products h1{
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.hero-products .section-sub{
+  max-width: 640px;
+}
+/* ===================== HERO PACKS ===================== */
+
+.hero-packs{
+  position: relative;
+  padding: 100px 0;
+  margin: 24px 0 40px;
+
+  background:
+    linear-gradient(
+      rgba(246,243,238,.55),
+      rgba(246,243,238,.55)
+    ),
+    url("back.png"); /* même image pour cohérence */
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 28px;
+}
+
+/* Carte texte */
+.hero-packs-card{
+  max-width: 900px;
+  padding: 32px 36px;
+  border-radius: 22px;
+
+  background: rgba(246,243,238,.88);
+  backdrop-filter: blur(4px);
+
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(226,232,240,.8);
+}
+
+/* Titre responsive */
+.hero-packs h1{
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.hero-packs .section-sub{
+  max-width: 640px;
+}
+/* ===================== PAYMENT STYLE (CHECKOUT) ===================== */
+
+.payment-choice{
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.payment-option{
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  padding: 16px 18px;
+  border-radius: 16px;
+  cursor: pointer;
+
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(226,232,240,.9);
+
+  transition: all .3s var(--ease);
+}
+
+/* radio */
+.payment-option input{
+  margin-top: 4px;
+  accent-color: var(--green);
+}
+
+/* texte */
+.payment-option span strong{
+  display: block;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.payment-option span small{
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+/* hover */
+.payment-option:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(15,118,110,.15);
+  border-color: rgba(15,118,110,.35);
+}
+
+/* sélection */
+.payment-option:has(input:checked){
+  background: rgba(15,118,110,.10);
+  border-color: rgba(15,118,110,.45);
+}
+
+.payment-option:has(input:checked) strong{
+  color: var(--green2);
+}
+/* ===================== NAVBAR TYPO ===================== */
+
+/* Logo Aluna Care */
+.navbar-brand span{
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: .4px;
+  color: var(--text);
+}
+
+/* Liens menu */
+.navbar .nav-link{
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: .95rem;
+  letter-spacing: .3px;
+  color: #475569;
+  position: relative;
+  transition: color .25s ease;
+}
+
+/* Hover élégant */
+.navbar .nav-link:hover{
+  color: var(--green2);
+}
+
+/* Soulignement fin au hover */
+.navbar .nav-link::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background: linear-gradient(90deg, var(--green), var(--green2));
+  transition: width .25s ease;
+}
+
+.navbar .nav-link:hover::after{
+  width:100%;
+}
+/* ===================== PROMO CODE ===================== */
+
+.promo-box input{
+  text-transform: uppercase;
+}
+
+#promoMessage{
+  font-size: .9rem;
+}
+
+#promoMessage.success{
+  color: var(--green2);
+  font-weight: 600;
+}
+
+#promoMessage.error{
+  color: #b91c1c;
+  font-weight: 600;
+}
+
